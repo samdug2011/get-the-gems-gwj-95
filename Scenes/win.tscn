@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://i8pi5fbg2e61"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_f5tsd"]
+font_size = 100
+
+[node name="Win" type="Control" unique_id=2020377919]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="." unique_id=1974767257]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "YOU WIN!"
+label_settings = SubResource("LabelSettings_f5tsd")
+horizontal_alignment = 1
+vertical_alignment = 1

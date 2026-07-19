@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://denx103qrlo1e"]
+
+[ext_resource type="Script" uid="uid://3700fc33qd43" path="res://Scripts/start.gd" id="1_3bxa3"]
+[ext_resource type="Texture2D" uid="uid://ddjctesvowo7a" path="res://Textures/heart pixel art 32x32.png" id="2_5ogh5"]
+[ext_resource type="Texture2D" uid="uid://cn0x1r3oau6ka" path="res://Textures/gems_db16-0-2.png" id="3_lb6bl"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_3bxa3"]
+font_size = 50
+
+[node name="Start" type="Control" unique_id=1490290907]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_3bxa3")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1906928311]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer" unique_id=1462651322]
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("2_5ogh5")
+
+[node name="TextureRect2" type="TextureRect" parent="HBoxContainer" unique_id=265667843]
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("3_lb6bl")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=559948235]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=2044617407]
+layout_mode = 2
+text = "Collect the GEMS"
+label_settings = SubResource("LabelSettings_3bxa3")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Play" type="Button" parent="VBoxContainer" unique_id=1448556222]
+layout_mode = 2
+text = "Play"
+
+[node name="Credits" type="Button" parent="VBoxContainer" unique_id=874773270]
+layout_mode = 2
+text = "Credits"
+
+[node name="Music" type="Button" parent="VBoxContainer" unique_id=151762130]
+layout_mode = 2
+text = "Music Settings"
+
+[connection signal="pressed" from="VBoxContainer/Play" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/Credits" to="." method="_on_credits_pressed"]
+[connection signal="pressed" from="VBoxContainer/Music" to="." method="_on_music_pressed"]

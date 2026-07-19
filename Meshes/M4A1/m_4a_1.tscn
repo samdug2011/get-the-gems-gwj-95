@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dispccfcp72ck"]
+
+[ext_resource type="PackedScene" uid="uid://b63f0cmkkdnlu" path="res://Meshes/M4A1/M4A1.fbx" id="1_dhw4c"]
+[ext_resource type="Texture2D" uid="uid://dnlyhpfiqk1vq" path="res://Meshes/M4A1/M4A1Diffuse.png" id="2_ad2yr"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_44dlo"]
+albedo_texture = ExtResource("2_ad2yr")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gpe6x"]
+albedo_texture = ExtResource("2_ad2yr")
+
+[node name="M4A1" unique_id=1487369457 instance=ExtResource("1_dhw4c")]
+
+[node name="M4A1" parent="." index="0" unique_id=1344699717]
+material_override = SubResource("StandardMaterial3D_44dlo")
+
+[node name="M4A1_magazine" parent="M4A1" index="0" unique_id=1554837972]
+material_override = SubResource("StandardMaterial3D_gpe6x")

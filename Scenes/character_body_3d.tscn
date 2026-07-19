@@ -1,0 +1,121 @@
+[gd_scene format=3 uid="uid://b4rpp31ffninn"]
+
+[ext_resource type="Script" uid="uid://bvhabey81utdp" path="res://Scripts/hero_movement.gd" id="1_hr86y"]
+[ext_resource type="PackedScene" uid="uid://dispccfcp72ck" path="res://Meshes/M4A1/m_4a_1.tscn" id="2_fn5od"]
+[ext_resource type="PackedScene" uid="uid://c83hol6an3c4w" path="res://Scenes/hud.tscn" id="3_gfjpw"]
+[ext_resource type="Texture2D" uid="uid://hctgltmjaihw" path="res://icon.svg" id="4_fa3hm"]
+[ext_resource type="Script" uid="uid://cxho66xigf1ch" path="res://Scripts/map_sprite.gd" id="5_bcffs"]
+[ext_resource type="AudioStream" uid="uid://bgmc3dqqxmsyn" path="res://SFX/8d82b5_doom_shotgun_firing_sound_effect.mp3" id="6_g3ssx"]
+[ext_resource type="AudioStream" uid="uid://d066vm2pxcwe6" path="res://SFX/Retro Video Game Footsteps SOUND FX (NO Copyright)-2.wav" id="7_3yrqx"]
+[ext_resource type="AudioStream" uid="uid://coy4ew82ffki4" path="res://SFX/Retro Video Game Footsteps SOUND FX (NO Copyright)-3.wav" id="8_6lwhy"]
+[ext_resource type="AudioStream" uid="uid://dx1rvsohkynge" path="res://SFX/SFX_Pickup_47.wav" id="9_p4upn"]
+[ext_resource type="AudioStream" uid="uid://bnsty1s3fgo2g" path="res://SFX/hit1.ogg" id="10_x0ixa"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_f5tsd"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_f5tsd"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s7u1l"]
+shading_mode = 0
+
+[sub_resource type="QuadMesh" id="QuadMesh_f5tsd"]
+material = SubResource("StandardMaterial3D_s7u1l")
+size = Vector2(0.1, 0.1)
+
+[sub_resource type="Animation" id="Animation_x0ixa"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera3D/Flare:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_socri"]
+resource_name = "flare"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera3D/Flare:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_alkdh"]
+_data = {
+&"RESET": SubResource("Animation_x0ixa"),
+&"flare": SubResource("Animation_socri")
+}
+
+[node name="Player" type="CharacterBody3D" unique_id=1154773670]
+script = ExtResource("1_hr86y")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1942180029]
+shape = SubResource("CapsuleShape3D_f5tsd")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1236648113]
+layers = 4
+mesh = SubResource("CapsuleMesh_f5tsd")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1178303178]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5613098, -0.30081606)
+cull_mask = 1048573
+
+[node name="Flare" type="MeshInstance3D" parent="Camera3D" unique_id=589792802]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.46562362, 0.032985628, -1.0413526)
+mesh = SubResource("QuadMesh_f5tsd")
+
+[node name="M4A2" parent="Camera3D" unique_id=1487369457 instance=ExtResource("2_fn5od")]
+transform = Transform3D(-1.0000001, 0, -8.7422784e-08, 0, 1, 0, 8.7422784e-08, 0, -1.0000001, 0.466, -0.061309814, -0.40418392)
+
+[node name="BatTarget" type="Node3D" parent="Camera3D" unique_id=1189700943]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.035165787, -0.9886346)
+
+[node name="RayCast3D" type="RayCast3D" parent="Camera3D" unique_id=436040759]
+target_position = Vector3(0, 0, -100)
+collision_mask = 2
+
+[node name="HUD" parent="." unique_id=545537393 instance=ExtResource("3_gfjpw")]
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=708035924]
+transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 0, 0, 0)
+layers = 2
+fixed_size = true
+texture = ExtResource("4_fa3hm")
+script = ExtResource("5_bcffs")
+
+[node name="ShootSound" type="AudioStreamPlayer" parent="." unique_id=1503460180]
+stream = ExtResource("6_g3ssx")
+max_polyphony = 10
+bus = &"SFX"
+
+[node name="FootstepAudioWalk" type="AudioStreamPlayer" parent="." unique_id=1971136380]
+stream = ExtResource("7_3yrqx")
+bus = &"SFX"
+
+[node name="FootstepAudioSprint" type="AudioStreamPlayer" parent="." unique_id=1394089913]
+stream = ExtResource("8_6lwhy")
+bus = &"SFX"
+
+[node name="PickupSFX" type="AudioStreamPlayer" parent="." unique_id=1762065538]
+stream = ExtResource("9_p4upn")
+bus = &"SFX"
+
+[node name="HitSFX" type="AudioStreamPlayer" parent="." unique_id=1501054672]
+stream = ExtResource("10_x0ixa")
+bus = &"SFX"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=201455719]
+libraries/ = SubResource("AnimationLibrary_alkdh")

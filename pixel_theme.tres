@@ -1,0 +1,120 @@
+[gd_resource type="Theme" format=3 uid="uid://clns4ngudynws"]
+
+[ext_resource type="FontFile" uid="uid://dutos5sf01f4r" path="res://Fonts/Minecraft.ttf" id="1_ghajk"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ixhgj"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1, 0.1, 0.1, 0.3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pdr5l"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.75)
+draw_center = false
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_phdox"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.078431375, 0.5137255, 0.078431375, 0.6)
+expand_margin_left = 2.0
+expand_margin_right = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ghajk"]
+bg_color = Color(0.078431375, 0.5137255, 0.078431375, 1)
+expand_margin_left = 5.0
+expand_margin_right = 5.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o3wvq"]
+bg_color = Color(0.078431375, 0.3019608, 0.078431375, 1)
+expand_margin_left = 5.0
+expand_margin_right = 5.0
+
+[sub_resource type="Gradient" id="Gradient_ghajk"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.4539007, 0.5)
+colors = PackedColorArray(0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_yjh1d"]
+gradient = SubResource("Gradient_ghajk")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_ixhgj"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.4539007, 0.5)
+colors = PackedColorArray(0.39215687, 0.39215687, 0.39215687, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_pdr5l"]
+gradient = SubResource("Gradient_ixhgj")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_phdox"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.4539007, 0.5)
+colors = PackedColorArray(0.078431375, 0.5137255, 0.078431375, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_yxah8"]
+gradient = SubResource("Gradient_phdox")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yxah8"]
+bg_color = Color(0.053999994, 0.36, 0.053999994, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fxojp"]
+bg_color = Color(0.078431375, 0.5137255, 0.078431375, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_40f10"]
+bg_color = Color(0.05490196, 0.36078432, 0.05490196, 1)
+expand_margin_top = 5.0
+expand_margin_bottom = 5.0
+
+[resource]
+default_font = ExtResource("1_ghajk")
+Button/colors/font_color = Color(0.875, 0.875, 0.875, 1)
+Button/colors/font_disabled_color = Color(0.875, 0.875, 0.875, 0.5)
+Button/colors/font_focus_color = Color(0.95, 0.95, 0.95, 1)
+Button/colors/font_hover_color = Color(0.95, 0.95, 0.95, 1)
+Button/colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+Button/colors/font_outline_color = Color(0, 0, 0, 1)
+Button/colors/font_pressed_color = Color(1, 1, 1, 1)
+Button/colors/icon_disabled_color = Color(1, 1, 1, 0.4)
+Button/colors/icon_focus_color = Color(1, 1, 1, 1)
+Button/colors/icon_hover_color = Color(1, 1, 1, 1)
+Button/colors/icon_hover_pressed_color = Color(1, 1, 1, 1)
+Button/colors/icon_normal_color = Color(1, 1, 1, 1)
+Button/colors/icon_pressed_color = Color(1, 1, 1, 1)
+Button/constants/align_to_largest_stylebox = 0
+Button/constants/h_separation = 0
+Button/constants/icon_max_width = 0
+Button/constants/outline_size = 0
+Button/font_sizes/font_size = 16
+Button/styles/disabled = SubResource("StyleBoxFlat_ixhgj")
+Button/styles/focus = SubResource("StyleBoxFlat_pdr5l")
+Button/styles/hover = SubResource("StyleBoxFlat_phdox")
+Button/styles/normal = SubResource("StyleBoxFlat_ghajk")
+Button/styles/pressed = SubResource("StyleBoxFlat_o3wvq")
+HSlider/icons/grabber = SubResource("GradientTexture2D_yjh1d")
+HSlider/icons/grabber_disabled = SubResource("GradientTexture2D_pdr5l")
+HSlider/icons/grabber_highlight = SubResource("GradientTexture2D_yxah8")
+HSlider/styles/grabber_area = SubResource("StyleBoxFlat_yxah8")
+HSlider/styles/grabber_area_highlight = SubResource("StyleBoxFlat_fxojp")
+HSlider/styles/slider = SubResource("StyleBoxFlat_40f10")

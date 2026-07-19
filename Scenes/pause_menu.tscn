@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://kl26mw1wrxay"]
+
+[ext_resource type="Script" uid="uid://bdb83pogvcx1a" path="res://Scripts/pause_menu.gd" id="1_emv3i"]
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=1674472232]
+script = ExtResource("1_emv3i")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1768250809]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Quit" type="Button" parent="VBoxContainer" unique_id=2019845336]
+layout_mode = 2
+text = "Quit to main screen"
+
+[node name="Resume" type="Button" parent="VBoxContainer" unique_id=736712883]
+layout_mode = 2
+text = "Resume"
+
+[connection signal="pressed" from="VBoxContainer/Quit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="VBoxContainer/Resume" to="." method="_on_resume_pressed"]

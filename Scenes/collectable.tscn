@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://db140saowhsi6"]
+
+[ext_resource type="Script" uid="uid://qbj54goi3taa" path="res://Scripts/collectable.gd" id="1_3rsma"]
+[ext_resource type="Script" uid="uid://cxho66xigf1ch" path="res://Scripts/map_sprite.gd" id="3_govy6"]
+[ext_resource type="Texture2D" uid="uid://xxpb2a1golcu" path="res://Textures/gems_db16-1-2.png" id="4_govy6"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_f5tsd"]
+radius = 2.0
+
+[sub_resource type="Animation" id="Animation_me652"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("GoundSprite:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_govy6"]
+resource_name = "focus"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("GoundSprite:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 1.5, 0), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_v8770"]
+_data = {
+&"RESET": SubResource("Animation_me652"),
+&"focus": SubResource("Animation_govy6")
+}
+
+[node name="Collectable" type="Node3D" unique_id=1734752447]
+script = ExtResource("1_3rsma")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1040342667]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=19919449]
+shape = SubResource("SphereShape3D_f5tsd")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1790446165]
+transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 0, 0, 0)
+layers = 2
+fixed_size = true
+texture = ExtResource("4_govy6")
+script = ExtResource("3_govy6")
+
+[node name="GoundSprite" type="Sprite3D" parent="." unique_id=1914711677]
+pixel_size = 0.05
+billboard = 2
+texture_filter = 0
+texture = ExtResource("4_govy6")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1487536103]
+libraries/ = SubResource("AnimationLibrary_v8770")
+autoplay = &"focus"
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

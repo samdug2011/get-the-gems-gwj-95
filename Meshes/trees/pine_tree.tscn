@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://c6g2em0pjmytg"]
+
+[ext_resource type="PackedScene" uid="uid://bailewma0w52w" path="res://Meshes/trees/pine_tree.glb" id="1_6kcbm"]
+[ext_resource type="Texture2D" uid="uid://bc00vkcxhvmot" path="res://Meshes/trees/pine_tree_pine_lowres.png" id="2_bybm2"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_aw26t"]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+cull_mode = 2
+albedo_texture = ExtResource("2_bybm2")
+texture_filter = 0
+
+[node name="pine_tree" unique_id=612329593 instance=ExtResource("1_6kcbm")]
+
+[node name="PineTree" parent="." index="0" unique_id=98219736]
+surface_material_override/0 = SubResource("StandardMaterial3D_aw26t")

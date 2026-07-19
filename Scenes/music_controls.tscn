@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://vryxppo0gxvk"]
+
+[ext_resource type="Script" uid="uid://dqxxmcash0eyt" path="res://Scripts/music_volume.gd" id="1_yjh1d"]
+[ext_resource type="Script" uid="uid://bdesgrf2sp8ny" path="res://Scripts/go_back.gd" id="2_ypjxf"]
+
+[node name="MusicControls" type="Control" unique_id=880494482]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=2062659906]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=742821779]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="MusicLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1183127122]
+layout_mode = 2
+text = "Music Volume"
+
+[node name="MusicVolume" type="HSlider" parent="MarginContainer/VBoxContainer" unique_id=663986046]
+layout_mode = 2
+max_value = 1.0
+step = 0.001
+script = ExtResource("1_yjh1d")
+bus_name = "Music"
+
+[node name="SFXLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=233726456]
+layout_mode = 2
+text = "SFX Volume"
+
+[node name="SFXVolume" type="HSlider" parent="MarginContainer/VBoxContainer" unique_id=1564788066]
+layout_mode = 2
+max_value = 1.0
+step = 0.001
+script = ExtResource("1_yjh1d")
+bus_name = "SFX"
+
+[node name="MasterLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1594358643]
+layout_mode = 2
+text = "Master Volume"
+
+[node name="MasterVolume" type="HSlider" parent="MarginContainer/VBoxContainer" unique_id=284455330]
+layout_mode = 2
+max_value = 1.0
+step = 0.001
+script = ExtResource("1_yjh1d")
+bus_name = "Master"
+
+[node name="BackButton" type="Button" parent="MarginContainer" unique_id=486898473]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+text = "Back"
+script = ExtResource("2_ypjxf")
+
+[connection signal="pressed" from="MarginContainer/BackButton" to="MarginContainer/BackButton" method="_on_pressed"]

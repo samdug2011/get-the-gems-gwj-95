@@ -1,0 +1,254 @@
+[gd_scene format=3 uid="uid://bi8bkbgv2gba5"]
+
+[ext_resource type="PackedScene" uid="uid://ccm46qeui2ld0" path="res://Scenes/mob.tscn" id="1_7yui6"]
+[ext_resource type="PackedScene" uid="uid://b4rpp31ffninn" path="res://Scenes/character_body_3d.tscn" id="1_a02cp"]
+[ext_resource type="Script" uid="uid://616iwkjdrroc" path="res://Scripts/mob_spawner.gd" id="1_kn0ld"]
+[ext_resource type="Script" uid="uid://cnddf0g8p3yxm" path="res://addons/proton_scatter/src/scatter.gd" id="2_ikia7"]
+[ext_resource type="Script" uid="uid://xmax8an1sdym" path="res://addons/proton_scatter/src/stack/modifier_stack.gd" id="3_7yui6"]
+[ext_resource type="Script" uid="uid://b4m1rxuxwy22g" path="res://Scenes/mesh_instance_3d.gd" id="4_0pcbe"]
+[ext_resource type="Script" uid="uid://c0b3v8goeysab" path="res://addons/proton_scatter/src/modifiers/base_modifier.gd" id="4_c5t2i"]
+[ext_resource type="Script" uid="uid://vfoo682vgikk" path="res://addons/proton_scatter/src/modifiers/create_inside_random.gd" id="5_e0ngr"]
+[ext_resource type="Script" uid="uid://dcqyb2xe5xt85" path="res://addons/proton_scatter/src/modifiers/randomize_transforms.gd" id="6_kn0ld"]
+[ext_resource type="Script" uid="uid://dcn4ps25cwr1q" path="res://addons/proton_scatter/src/modifiers/relax.gd" id="7_hgpy0"]
+[ext_resource type="Script" uid="uid://dsmpvnaj0bcj8" path="res://addons/proton_scatter/src/modifiers/project_on_geometry.gd" id="8_t2t4p"]
+[ext_resource type="Script" uid="uid://464tjc0663fl" path="res://addons/proton_scatter/src/scatter_item.gd" id="9_0pcbe"]
+[ext_resource type="Script" uid="uid://cynnw0qrme7ub" path="res://addons/proton_scatter/src/scatter_shape.gd" id="10_axeuq"]
+[ext_resource type="Script" uid="uid://vcm7k2ncacd" path="res://addons/proton_scatter/src/shapes/box_shape.gd" id="11_1cojt"]
+[ext_resource type="PackedScene" uid="uid://db140saowhsi6" path="res://Scenes/collectable.tscn" id="13_c5t2i"]
+[ext_resource type="Script" uid="uid://c1i2u5x8wv6ws" path="res://Scripts/camera_3d.gd" id="14_e0ngr"]
+[ext_resource type="PackedScene" uid="uid://kl26mw1wrxay" path="res://Scenes/pause_menu.tscn" id="16_hgpy0"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_kn0ld"]
+sky_top_color = Color(0.12747243, 4.03817e-05, 0.46507144, 1)
+sky_horizon_color = Color(0.33333334, 0.3882353, 0.45490196, 1)
+sky_curve = 0.07500016
+ground_bottom_color = Color(0.09803922, 0.30980393, 0.0627451, 1)
+ground_horizon_color = Color(0.31545064, 0.3889801, 0.45662713, 1)
+sun_curve = 1e-05
+
+[sub_resource type="Sky" id="Sky_hgpy0"]
+sky_material = SubResource("ProceduralSkyMaterial_kn0ld")
+
+[sub_resource type="Environment" id="Environment_t2t4p"]
+background_mode = 2
+sky = SubResource("Sky_hgpy0")
+fog_enabled = true
+fog_mode = 1
+fog_light_energy = 0.31
+fog_sun_scatter = 0.5
+fog_density = 1.0
+fog_aerial_perspective = 1.0
+
+[sub_resource type="Curve3D" id="Curve3D_hgpy0"]
+closed = true
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -100, 20, -100, 0, 0, 0, 0, 0, 0, 100.32672, 18.771332, -102.063545, 0, 0, 0, 0, 0, 0, 100, 20, 100, 0, 0, 0, 0, 0, 0, -100, 20, 100),
+"tilts": PackedFloat32Array(0, 0, 0, 0)
+}
+point_count = 4
+
+[sub_resource type="Curve3D" id="Curve3D_kn0ld"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -73.941, 1, -59.351, 0, 0, 0, 0, 0, 0, 96.444, 1, -88.076, 0, 0, 0, 0, 0, 0, 33.028, 1, -15.934, 0, 0, 0, 0, 0, 0, 67.954, 1, 40.439, 0, 0, 0, 0, 0, 0, -59.228, 1, 70.535, 0, 0, 0, 0, 0, 0, -1.248, 1, 26.086, 0, 0, 0, 0, 0, 0, -24.125, 1, -39.004, 0, 0, 0, 0, 0, 0, 13.663, 1, -57.33, 0, 0, 0, 0, 0, 0, -58.302677, 0, 0.78357697, 0, 0, 0, 0, 0, 0, -89.056625, 0, 35.01149, 0, 0, 0, 0, 0, 0, 6.320099, -3.0517578e-05, 88.28967),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 11
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xyvbb"]
+size = Vector3(200, 1, 200)
+
+[sub_resource type="QuadMesh" id="QuadMesh_f5tsd"]
+size = Vector2(200, 200)
+orientation = 1
+
+[sub_resource type="Gradient" id="Gradient_hlpvb"]
+offsets = PackedFloat32Array(0, 0.6630435)
+colors = PackedColorArray(0, 1, 0, 1, 0, 0.5137255, 0, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_b2dwa"]
+frequency = 0.3933
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_simrv"]
+width = 2048
+height = 2048
+noise = SubResource("FastNoiseLite_b2dwa")
+color_ramp = SubResource("Gradient_hlpvb")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s7u1l"]
+albedo_texture = SubResource("NoiseTexture2D_simrv")
+texture_filter = 0
+
+[sub_resource type="Resource" id="Resource_0pcbe"]
+script = ExtResource("5_e0ngr")
+amount = 300
+restrict_height = true
+reference_frame = 1
+
+[sub_resource type="Resource" id="Resource_axeuq"]
+script = ExtResource("6_kn0ld")
+position = Vector3(0.15, 0.15, 0.15)
+rotation = Vector3(20, 360, 20)
+scale = Vector3(0.1, 0.1, 0.1)
+reference_frame = 2
+
+[sub_resource type="Resource" id="Resource_1cojt"]
+script = ExtResource("7_hgpy0")
+offset_step = 0.2
+consecutive_step_multiplier = 0.75
+use_computeshader = false
+restrict_height = true
+
+[sub_resource type="Resource" id="Resource_yq1aw"]
+script = ExtResource("8_t2t4p")
+ray_length = 5.0
+ray_offset = 5.0
+remove_points_on_miss = false
+
+[sub_resource type="Resource" id="Resource_pyn1s"]
+script = ExtResource("3_7yui6")
+stack = Array[ExtResource("4_c5t2i")]([SubResource("Resource_0pcbe"), SubResource("Resource_axeuq"), SubResource("Resource_1cojt"), SubResource("Resource_yq1aw")])
+
+[sub_resource type="Resource" id="Resource_f5tsd"]
+script = ExtResource("11_1cojt")
+size = Vector3(200, 1, 200)
+metadata/_custom_type_script = "uid://vcm7k2ncacd"
+
+[sub_resource type="Resource" id="Resource_no8kt"]
+script = ExtResource("5_e0ngr")
+amount = 75
+restrict_height = true
+reference_frame = 1
+
+[sub_resource type="Resource" id="Resource_xbk3s"]
+script = ExtResource("6_kn0ld")
+position = Vector3(0.15, 0.15, 0.15)
+scale = Vector3(0.1, 0.1, 0.1)
+reference_frame = 2
+
+[sub_resource type="Resource" id="Resource_i4fjy"]
+script = ExtResource("7_hgpy0")
+offset_step = 0.2
+consecutive_step_multiplier = 0.75
+use_computeshader = false
+restrict_height = true
+
+[sub_resource type="Resource" id="Resource_pt3ps"]
+script = ExtResource("8_t2t4p")
+ray_length = 5.0
+ray_offset = 5.0
+remove_points_on_miss = false
+
+[sub_resource type="Resource" id="Resource_hmc15"]
+script = ExtResource("3_7yui6")
+stack = Array[ExtResource("4_c5t2i")]([SubResource("Resource_no8kt"), SubResource("Resource_xbk3s"), SubResource("Resource_i4fjy"), SubResource("Resource_pt3ps")])
+
+[sub_resource type="Resource" id="Resource_s7u1l"]
+script = ExtResource("11_1cojt")
+size = Vector3(200, 1, 200)
+metadata/_custom_type_script = "uid://vcm7k2ncacd"
+
+[sub_resource type="Environment" id="Environment_v8770"]
+
+[node name="World" type="Node3D" unique_id=1812010285]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1173263480]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+light_energy = 0.05
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1471694811]
+environment = SubResource("Environment_t2t4p")
+
+[node name="MobSpawner" type="Node3D" parent="." unique_id=1196904761 node_paths=PackedStringArray("spawn_path_follow")]
+script = ExtResource("1_kn0ld")
+mob_scene = ExtResource("1_7yui6")
+spawn_path_follow = NodePath("Path3D/PathFollow3D")
+
+[node name="Path3D" type="Path3D" parent="MobSpawner" unique_id=1754359473]
+curve = SubResource("Curve3D_hgpy0")
+
+[node name="PathFollow3D" type="PathFollow3D" parent="MobSpawner/Path3D" unique_id=2018331775]
+transform = Transform3D(0.01030041, 0.0061325156, -0.99992174, -4.656613e-10, 0.9999748, 0.006132841, 0.99994695, -6.3170315e-05, 0.01030015, -100, 20, -100)
+
+[node name="MobSpawner2" type="Node3D" parent="." unique_id=808327203 node_paths=PackedStringArray("spawn_path_follow")]
+script = ExtResource("1_kn0ld")
+mob_scene = ExtResource("13_c5t2i")
+init_mob_number = 10.0
+spawn_path_follow = NodePath("Path3D/PathFollow3D")
+
+[node name="Path3D" type="Path3D" parent="MobSpawner2" unique_id=43974676]
+curve = SubResource("Curve3D_kn0ld")
+
+[node name="PathFollow3D" type="PathFollow3D" parent="MobSpawner2/Path3D" unique_id=1253766256]
+transform = Transform3D(0.16624248, 0, -0.9860831, 0, 0.9999999, 0, 0.98608273, 0, 0.16624255, -73.941, 1, -59.351)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=688062806]
+collision_layer = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1939554871]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("BoxShape3D_xyvbb")
+debug_color = Color(1, 1, 0.69803923, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=527975448]
+mesh = SubResource("QuadMesh_f5tsd")
+surface_material_override/0 = SubResource("StandardMaterial3D_s7u1l")
+script = ExtResource("4_0pcbe")
+
+[node name="Player" parent="." unique_id=1154773670 instance=ExtResource("1_a02cp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 15.2462845, 0)
+
+[node name="ProtonScatter" type="Node3D" parent="." unique_id=1950135432]
+script = ExtResource("2_ikia7")
+modifier_stack = SubResource("Resource_pyn1s")
+Performance/use_chunks = true
+Performance/chunk_dimensions = Vector3(15, 15, 15)
+metadata/_custom_type_script = "uid://cnddf0g8p3yxm"
+
+[node name="ScatterItem" type="Node3D" parent="ProtonScatter" unique_id=1783141563]
+script = ExtResource("9_0pcbe")
+proportion = 50
+path = "uid://ch2rmgk1jtshh"
+
+[node name="ScatterItem2" type="Node3D" parent="ProtonScatter" unique_id=1416617759]
+script = ExtResource("9_0pcbe")
+proportion = 50
+path = "uid://bn4qelq2i3456"
+
+[node name="ScatterShape" type="Node3D" parent="ProtonScatter" unique_id=143845541]
+transform = Transform3D(1, 0, -2.98023e-08, 0, 1, 0, 2.98023e-08, 0, 1, 0, 0, 0)
+script = ExtResource("10_axeuq")
+shape = SubResource("Resource_f5tsd")
+
+[node name="ProtonScatter2" type="Node3D" parent="." unique_id=115077002]
+script = ExtResource("2_ikia7")
+global_seed = 1
+modifier_stack = SubResource("Resource_hmc15")
+Performance/use_chunks = true
+Performance/chunk_dimensions = Vector3(15, 15, 15)
+metadata/_custom_type_script = "uid://cnddf0g8p3yxm"
+
+[node name="ScatterItem" type="Node3D" parent="ProtonScatter2" unique_id=1851023908]
+script = ExtResource("9_0pcbe")
+path = "uid://c6g2em0pjmytg"
+
+[node name="ScatterShape" type="Node3D" parent="ProtonScatter2" unique_id=820014107]
+transform = Transform3D(1, 0, -2.98023e-08, 0, 1, 0, 2.98023e-08, 0, 1, 0, 0, 0)
+script = ExtResource("10_axeuq")
+shape = SubResource("Resource_s7u1l")
+
+[node name="MiniMapView" type="SubViewport" parent="." unique_id=2056315311]
+size = Vector2i(96, 96)
+
+[node name="Camera3D" type="Camera3D" parent="MiniMapView" unique_id=818947869]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 200, 0)
+cull_mask = 1048571
+environment = SubResource("Environment_v8770")
+projection = 1
+size = 50.0
+script = ExtResource("14_e0ngr")
+
+[node name="PauseMenu" parent="." unique_id=1674472232 instance=ExtResource("16_hgpy0")]
+visible = false
+
+[editable path="Player"]

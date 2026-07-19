@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://bwmwps25n6jy2"]
+
+[ext_resource type="Script" uid="uid://dve0ow7dp60bb" path="res://Scripts/root.gd" id="1_8pvmw"]
+[ext_resource type="AudioStream" uid="uid://c4mtfgb84rkot" path="res://Music/Raining Bits.ogg" id="2_vnucn"]
+
+[node name="Root" type="Node" unique_id=2140088973]
+script = ExtResource("1_8pvmw")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1049799156]
+stream = ExtResource("2_vnucn")
+bus = &"Music"
+
+[node name="SceneHolder" type="Node" parent="." unique_id=462962318]
